@@ -1,0 +1,21 @@
+﻿@model TypicalTechTools.Models.LoginUser_DTO
+
+@{
+    ViewData["Title"] = "Login";
+    var message = ViewBag.LoginError ?? "";
+}
+
+<h1>Typical Tech Tools</h1>
+
+<h3>YOU SHALL NOT PASS!!!</h3>
+
+
+<div>
+    <a asp-action="Index" asp-controller="Product">Back to Product</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

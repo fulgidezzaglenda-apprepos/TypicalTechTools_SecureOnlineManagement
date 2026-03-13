@@ -1,0 +1,55 @@
+﻿@* @model TypicalTechTools.Models.Product *@
+
+@model IEnumerable<Product>
+
+@{
+    ViewData["Title"] = "Show Search Results";
+    string lastSearch = Context.Session.GetString("LastProductSearch") ?? "";
+}
+
+<h2>Typical Tech Tools</h2>
+
+@if (Model != null && Model.Any())
+{
+    <div>
+        <h4>Products</h4>
+        <hr />
+        @foreach (var product in Model)
+        {
+            <dl class="row">
+                <dt class="col-sm-2">
+                    @Html.DisplayNameFor(model => product.ProductCode)
+                </dt>
+                <dd class="col-sm-10">
+                    @Html.DisplayFor(model => product.ProductCode)
+                </dd>
+                <dt class="col-sm-2">
+                    @Html.DisplayNameFor(model => product.ProductName)
+                </dt>
+                <dd class="col-sm-10">
+                    @Html.DisplayFor(model => product.ProductName)
+                </dd>
+                <dt class="col-sm-2">
+                    @Html.DisplayNameFor(model => product.ProductPrice)
+                </dt>
+                <dd class="col-sm-10">
+                    @Html.DisplayFor(model => product.ProductPrice)
+                </dd>
+                <dt class="col-sm-2">
+                    @Html.DisplayNameFor(model => product.ProductDescription)
+                </dt>
+                <dd class="col-sm-10">
+                    @Html.DisplayFor(model => product.ProductDescription)
+                </dd>
+            </dl>
+        }
+    </div>
+}
+else
+{
+    <p>No products found.</p>
+}
+
+<div>
+    <a asp-action="Index">Back to Home Page</a>
+</div>

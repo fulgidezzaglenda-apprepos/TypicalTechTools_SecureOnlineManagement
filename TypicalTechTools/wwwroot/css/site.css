@@ -1,0 +1,76 @@
+.theme-text {
+    color: var(--theme-text)
+}
+
+/*Colour classes based upon our theme colours from our current theme variables*/
+.theme-colour-0 {
+    color: var(--theme-colour-0)
+}
+
+.theme-colour-1 {
+    color: var(--theme-colour-1)
+}
+
+.theme-colour-2 {
+    color: var(--theme-colour-2)
+}
+
+.theme-colour-3 {
+    color: var(--theme-colour-3)
+}
+
+.theme-colour-4 {
+    color: var(--theme-colour-4)
+}
+
+
+/*Background Colour classes based upon our theme colours from our current theme variables*/
+.bg-theme-colour-0 {
+    background-color: var(--theme-colour-0)
+}
+
+.bg-theme-colour-1 {
+    background-color: var(--theme-colour-1)
+}
+
+.bg-theme-colour-2 {
+    background-color: var(--theme-colour-2)
+}
+
+.bg-theme-colour-3 {
+    background-color: var(--theme-colour-3)
+}
+
+.bg-theme-colour-4 {
+    background-color: var(--theme-colour-4)
+}
+
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/*Custom classes with no style settings to use as 'Tags' to identify the type of button they are.
+This can be used to find them in our JavaScript when we have more than one.*/
+.delete-button {
+}
+
+.edit-button {
+}
+
+.details-button {
+}

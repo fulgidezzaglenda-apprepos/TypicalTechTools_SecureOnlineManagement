@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "Home Page";
+    string name = Context.Session.GetString("Name") ?? "Guest";
+    int viewed = Context.Session.GetInt32("Viewed") ?? -1;
+    bool Authenticated = Context.User != null && Context.User.Identity.IsAuthenticated;
+    bool isAdmin = Context.User.IsInRole("Admin");
+}
+
+<div class="text-center">
+    <h2 > Welcome to Glenn's Typical Tech Tools!</h2>
+    <hr />
+</div>
+
+<div class="card-container row justify-content-center">
+    @foreach(var product in Model) 
+    {
+        <div class="single-card card shadow m-2 text-center" style="width: 18rem; height:20rem; padding-top:30px; padding-bottom:35px;
+                        padding-left:20px; padding-right:20px; background-color:khaki">
+            <h3 >@product.ProductName</h3>
+            <h5>$@product.ProductPrice</h5>
+            @* <p style="height:12rem">@product.ProductDescription</p> *@
+            <small>Date: @product.DateCreated.ToString("dd MMMM yyy, hh:mm tt")</small>
+            @* <small>Product Code: @product.Id</small> *@
+            <div>
+                @Html.ActionLink("Comments", "CommentList", "Comment", new { id = product.Id }, new { @class = "btn btn-primary m-2" })
+            </div>
+            <div>
+                <!-- Redirect back to the specific pages where you can update item, view description on the item and remove item-->
+                @{
+                    if (Authenticated)
+                    {
+                        @Html.ActionLink("Item Description", "Description", "Product", new { id = product.Id }) <span> | </span>
+                    }
+                    else
+                    {
+                        @Html.ActionLink("Item Description", "Description", "Product", new { id = product.Id })
+                    }
+                    if (isAdmin)
+                    {
+                        @Html.ActionLink("Update Item", "UpdateItem", "Product", new { id = product.Id }) <span> | </span>
+                        @Html.ActionLink("Remove Item", "RemoveItem", "Product", new { id = product.Id })
+                    }
+                }
+            </div>
+        </div>
+    }
+</div>
